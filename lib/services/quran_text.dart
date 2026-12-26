@@ -18,8 +18,30 @@ class Reciter {
   final String nameEn;
   final String nameAr;
   final String url; // verse audio: {id} = global verse number; surah audio: {s} = 3-digit surah
-  const Reciter(this.id, this.nameEn, this.nameAr, this.url);
+  final String? times; // surah audio played verse by verse: the asset that says where each verse is
+  const Reciter(this.id, this.nameEn, this.nameAr, this.url, {this.times});
 }
+
+/// Where a verse's audio is: a whole file, or the part from [start] to [end] of a surah's recording.
+class VerseAudio {
+  final String url;
+  final Duration? start;
+  final Duration? end;
+  const VerseAudio(this.url, [this.start, this.end]);
+}
+
+/// Verses of one surah that are heard in another reciter's voice. The names are empty when it isn't known whose.
+class OtherVoice {
+  final int surah;
+  final int from;
+  final int to;
+  final String nameEn;
+  final String nameAr;
+  const OtherVoice(this.surah, this.from, this.to, this.nameEn, this.nameAr);
+}
+
+/// Each Hafs verse's place in a reciter's surahs: (surah, start, end) in milliseconds.
+typedef _Times = ({List<(int, int, int)> verses, Set<int> missing, List<OtherVoice> others});
 
 /// A verse of the Hafs text split into tajweed-coloured runs: (rule, text); rule '' is plain.
 class TajweedAyah {
@@ -87,11 +109,14 @@ class QuranText {
     return out;
   }
 
-  // Hafs: verse by verse (cdn.islamic.network, verses numbered 1..6236).
+  // Hafs: verse by verse (cdn.islamic.network has a file for each verse, numbered 1..6236).
   static const hafsReciters = [
     Reciter('ar.alafasy', 'Mishary Alafasy', 'مشاري العفاسي', 'https://cdn.islamic.network/quran/audio/128/ar.alafasy/{id}.mp3'),
     Reciter('ar.husary', 'Mahmoud Khalil Al-Husary', 'محمود خليل الحصري', 'https://cdn.islamic.network/quran/audio/128/ar.husary/{id}.mp3'),
     Reciter('ar.minshawi', 'Muhammad Siddiq Al-Minshawi', 'محمد صديق المنشاوي', 'https://cdn.islamic.network/quran/audio/128/ar.minshawi/{id}.mp3'),
+    // Whole surahs (mp3quran.net), cut into verses by the times in the asset (tools/quran/build_times.py).
+    Reciter('ar.kurdi', 'Raad Al-Kurdi', 'رعد محمد الكردي', 'https://cdn.mp3quran.net/audio/raad-kurdi/r1/{s}.mp3',
+        times: 'assets/quran/raad_kurdi_times.json'),
   ];
 
   // Warsh: whole surahs (cdn.mp3quran.net). Verse-by-verse Warsh audio follows Hafs numbering,
@@ -123,6 +148,55 @@ class QuranText {
   static Reciter reciter(Riwayah r, String? id) =>
       reciters(r).firstWhere((x) => x.id == id, orElse: () => reciters(r).first);
 
-  static String verseUrl(Reciter rc, int id) => rc.url.replaceAll('{id}', '$id');
+  static final Map<String, _Times> _times = {};
+
+  static Future<_Times> _loadTimes(String asset) async {
+    final cached = _times[asset];
+    if (cached != null) return cached;
+    final raw = jsonDecode(await rootBundle.loadString(asset)) as Map<String, dynamic>;
+    final verses = <(int, int, int)>[]; // surah, start and end in milliseconds
+    for (final (i, surah) in (raw['times'] as List).indexed) {
+      final ms = (surah as List).cast<int>();
+      for (var k = 0; k < ms.length; k += 2) {
+        verses.add((i + 1, ms[k], ms[k + 1]));
+      }
+    }
+    final others = [
+      for (final o in (raw['others'] as List).cast<Map<String, dynamic>>())
+        OtherVoice(o['surah'] as int, o['from'] as int, o['to'] as int, o['en'] as String, o['ar'] as String),
+    ];
+    return _times[asset] = (verses: verses, missing: {...(raw['missing'] as List).cast<int>()}, others: others);
+  }
+
+  /// The audio of the verse [id] (its position in the Hafs text).
+  static Future<VerseAudio> verseAudio(Reciter rc, int id) async {
+    if (rc.times == null) return VerseAudio(rc.url.replaceAll('{id}', '$id'));
+    final times = await _loadTimes(rc.times!);
+    if (times.missing.contains(id)) return verseAudio(hafsReciters.first, id); // not whole in the recording
+    final (surah, start, end) = times.verses[id - 1];
+    return VerseAudio(surahUrl(rc, surah), Duration(milliseconds: start), Duration(milliseconds: end));
+  }
+
+  /// The verses of a Hafs page that are heard in another voice than [rc]'s: his published recording has them
+  /// so, or lacks them.
+  static Future<List<OtherVoice>> otherVoices(Reciter rc, int page) async {
+    if (rc.times == null) return const [];
+    final ayahs = await QuranText.page(Riwayah.hafs, page);
+    final times = await _loadTimes(rc.times!);
+    final out = <OtherVoice>[];
+    for (final o in times.others) {
+      final here = [for (final a in ayahs) if (a.surah == o.surah && a.number >= o.from && a.number <= o.to) a.number];
+      if (here.isNotEmpty) out.add(OtherVoice(o.surah, here.first, here.last, o.nameEn, o.nameAr));
+    }
+    final stand = hafsReciters.first;
+    for (final a in ayahs.where((a) => times.missing.contains(a.id))) {
+      final last = out.lastOrNull;
+      final joins = last != null && last.surah == a.surah && last.to == a.number - 1 && last.nameEn == stand.nameEn;
+      if (joins) out.removeLast();
+      out.add(OtherVoice(a.surah, joins ? last.from : a.number, a.number, stand.nameEn, stand.nameAr));
+    }
+    return out;
+  }
+
   static String surahUrl(Reciter rc, int surah) => rc.url.replaceAll('{s}', surah.toString().padLeft(3, '0'));
 }

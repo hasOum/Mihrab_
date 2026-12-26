@@ -19,6 +19,7 @@ import '../widgets/audio_report.dart';
 import '../widgets/bookmarks.dart';
 import '../widgets/more_cards.dart' show openWithState;
 import '../widgets/tajweed.dart';
+import '../widgets/verse_audio.dart';
 import 'record_screen.dart';
 import 'similar_screen.dart';
 
@@ -39,7 +40,7 @@ class MushafScreen extends StatefulWidget {
 class MushafScreenState extends State<MushafScreen> {
   late final PageController _pager;
   final _player = AudioPlayer();
-  StreamSubscription<PlayerState>? _sub;
+  StreamSubscription<ProcessingState>? _sub;
   int _page = 1;
   List<Ayah> _queue = [];
   int _qi = 0;
@@ -58,8 +59,8 @@ class MushafScreenState extends State<MushafScreen> {
         ? d.newPages.first
         : (s.plan?.newPages.firstOrNull ?? s.plan?.reviewPages.firstOrNull ?? 1);
     _pager = PageController(initialPage: _page - 1);
-    _sub = _player.playerStateStream.listen((st) {
-      if (st.processingState == ProcessingState.completed) _advance();
+    _sub = _player.processingStateStream.listen((st) {
+      if (st == ProcessingState.completed) _advance();
     });
     SharedPreferences.getInstance().then((p) {
       if (mounted) setState(() => _tajweed = p.getBool('tajweed') ?? false);
@@ -120,18 +121,27 @@ class MushafScreenState extends State<MushafScreen> {
     final a = _queue[_qi];
     setState(() => _playingId = a.id);
     try {
-      await _player.setUrl(QuranText.verseUrl(_reciter, a.id));
+      final source = await verseSource(_reciter, a.id);
+      if (_playingId != a.id) return; // stopped, or another verse was tapped
+      await setSources(_player, [source]);
       await _player.play();
     } catch (_) {
       _stop();
     }
   }
 
+  /// Plays the same audio again. Paused first: on the web, going back to the start doesn't resume what has ended.
+  Future<void> _again() async {
+    final id = _playingId;
+    await _player.pause();
+    await _player.seek(Duration.zero);
+    if (_playingId == id) await _player.play();
+  }
+
   void _advance() {
     _repDone++;
     if (_repDone < _rep) {
-      _player.seek(Duration.zero);
-      _player.play();
+      _again();
       return;
     }
     if (_surahMode) {
@@ -247,6 +257,7 @@ class MushafScreenState extends State<MushafScreen> {
                 ),
               ),
             ]),
+            if (!bySurah) OtherVoiceNote(reciter: current, page: _page),
             _more(context, t, r),
             if (r == Riwayah.qalun)
               Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
