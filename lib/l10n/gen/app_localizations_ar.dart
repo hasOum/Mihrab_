@@ -622,49 +622,59 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tajweedSource =>
-      'أحكام التجويد: quran-tajweed لـ cpfair (رخصة CC BY 4.0) على نص تنزيل العثماني. لرواية حفص فقط.';
+      'لرواية حفص فقط، من طريق الشاطبية. الأحكام: quran-tajweed لـ cpfair (رخصة CC BY 4.0) موضوعة على نص مجمع الملك فهد، أما تفخيم الراء فيستخرجه التطبيق. الألوان تعين على القراءة، والأحكام تُؤخذ عن معلّم.';
 
   @override
-  String get tjGhunnah => 'غنّة (حركتان)';
+  String get tjMadd6 => 'مدّ 6 حركات';
 
   @override
-  String get tjIkhfa => 'إخفاء';
+  String get tjMadd6Info => 'المدّ اللازم: 6 دائمًا';
 
   @override
-  String get tjIkhfaShafawi => 'إخفاء شفوي';
+  String get tjMadd45 => 'مدّ 4 أو 5';
 
   @override
-  String get tjIdghamGhunnah => 'إدغام بغنّة';
+  String get tjMadd45Info =>
+      'بعده همزة في الكلمة نفسها (متصل) أو في التي بعدها (منفصل)';
 
   @override
-  String get tjIdghamNoGhunnah => 'إدغام بغير غنّة';
+  String get tjMadd246 => 'مدّ 2 أو 4 أو 6';
 
   @override
-  String get tjIdghamShafawi => 'إدغام شفوي';
+  String get tjMadd246Info => 'عند الوقف على آخر الآية';
 
   @override
-  String get tjIdghamOther => 'إدغام متجانسين / متقاربين';
+  String get tjMadd2 => 'مدّ حركتان';
 
   @override
-  String get tjIqlab => 'إقلاب';
+  String get tjMadd2Info => 'المدّ الطبيعي المكتوب بحرف صغير';
+
+  @override
+  String get tjGhunnah => 'غنّة';
+
+  @override
+  String get tjGhunnahInfo =>
+      'حركتان: النون والميم المشدّدتان، والإخفاء، والإقلاب، والإدغام بغنّة';
+
+  @override
+  String get tjSilent => 'لا يُلفظ';
+
+  @override
+  String get tjSilentInfo =>
+      'الحرف المدغم فيما بعده، وهمزة الوصل، واللام الشمسية، والحروف الزائدة';
+
+  @override
+  String get tjHeavyRa => 'تفخيم الراء';
+
+  @override
+  String get tjHeavyRaInfo =>
+      'الراء المفخّمة، أما الراء بلون الخط المعتاد فمرقّقة';
 
   @override
   String get tjQalqalah => 'قلقلة';
 
   @override
-  String get tjMadd2 => 'مدّ طبيعي (2)';
-
-  @override
-  String get tjMadd246 => 'مدّ عارض / لين (2، 4، 6)';
-
-  @override
-  String get tjMadd45 => 'مدّ متصل / منفصل (4، 5)';
-
-  @override
-  String get tjMadd6 => 'مدّ لازم (6)';
-
-  @override
-  String get tjSilent => 'حروف لا تُنطق، همزة الوصل، اللام الشمسية';
+  String get tjQalqalahInfo => 'ق ط ب ج د إذا سكنت، وعند الوقف على آخر الآية';
 
   @override
   String get remindersTest => 'أرسل تذكيرًا تجريبيًّا الآن';
@@ -928,7 +938,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get help7Body =>
-      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10، وشغّل ألوان التجويد (زر الألوان يشرحها). ورش وقالون: تُشغَّل السورة كاملة. صوت قالون ما زال قيد التحقق: إن سمعت خطأ، فاضغط «أبلغ عن مشكلة في الصوت». اضغط مطوّلًا على آية لتضع عليها علامة، أو اضغط على العلامة في الأعلى للصفحة كلها.';
+      'اقرأ أي صفحة بروايتك واستمع. حفص: اضغط على آية لتسمعها، مع التكرار من ×1 إلى ×10. النص بألوان التجويد: يشرحها المفتاح أسفل الصفحة، ويمكنك إيقافها. ورش وقالون: تُشغَّل السورة كاملة. صوت قالون ما زال قيد التحقق: إن سمعت خطأ، فاضغط «أبلغ عن مشكلة في الصوت». اضغط مطوّلًا على آية لتضع عليها علامة، أو اضغط على العلامة في الأعلى للصفحة كلها.';
 
   @override
   String get help8Title => '8. التذكيرات';

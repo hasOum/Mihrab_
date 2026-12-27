@@ -1172,56 +1172,92 @@ abstract class AppLocalizations {
   /// No description provided for @tajweedSource.
   ///
   /// In en, this message translates to:
-  /// **'Tajweed rules: quran-tajweed by cpfair (CC BY 4.0), on the Tanzil Uthmani text. Hafs only.'**
+  /// **'Hafs only, in the way of ash-Shatibiyyah. Rules: quran-tajweed by cpfair (CC BY 4.0), placed on the King Fahd Complex text; the heavy ra is worked out by the app. The colours are a help for reading: learn the rules with a teacher.'**
   String get tajweedSource;
+
+  /// No description provided for @tjMadd6.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd, 6 counts'**
+  String get tjMadd6;
+
+  /// No description provided for @tjMadd6Info.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd lazim: always 6'**
+  String get tjMadd6Info;
+
+  /// No description provided for @tjMadd45.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd, 4 or 5'**
+  String get tjMadd45;
+
+  /// No description provided for @tjMadd45Info.
+  ///
+  /// In en, this message translates to:
+  /// **'A hamza follows, in the same word (muttasil) or the next one (munfasil)'**
+  String get tjMadd45Info;
+
+  /// No description provided for @tjMadd246.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd, 2, 4 or 6'**
+  String get tjMadd246;
+
+  /// No description provided for @tjMadd246Info.
+  ///
+  /// In en, this message translates to:
+  /// **'When you stop at the end of the verse'**
+  String get tjMadd246Info;
+
+  /// No description provided for @tjMadd2.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd, 2 counts'**
+  String get tjMadd2;
+
+  /// No description provided for @tjMadd2Info.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural madd written with a small letter'**
+  String get tjMadd2Info;
 
   /// No description provided for @tjGhunnah.
   ///
   /// In en, this message translates to:
-  /// **'Ghunnah (2 counts)'**
+  /// **'Ghunnah'**
   String get tjGhunnah;
 
-  /// No description provided for @tjIkhfa.
+  /// No description provided for @tjGhunnahInfo.
   ///
   /// In en, this message translates to:
-  /// **'Ikhfa\''**
-  String get tjIkhfa;
+  /// **'The nasal sound, 2 counts: doubled noon and meem, ikhfa, iqlab, idgham with ghunnah'**
+  String get tjGhunnahInfo;
 
-  /// No description provided for @tjIkhfaShafawi.
+  /// No description provided for @tjSilent.
   ///
   /// In en, this message translates to:
-  /// **'Ikhfa\' shafawi'**
-  String get tjIkhfaShafawi;
+  /// **'Not pronounced'**
+  String get tjSilent;
 
-  /// No description provided for @tjIdghamGhunnah.
+  /// No description provided for @tjSilentInfo.
   ///
   /// In en, this message translates to:
-  /// **'Idgham with ghunnah'**
-  String get tjIdghamGhunnah;
+  /// **'Letters merged into the next one (idgham), hamzat al-wasl, lam shamsiyyah, extra letters'**
+  String get tjSilentInfo;
 
-  /// No description provided for @tjIdghamNoGhunnah.
+  /// No description provided for @tjHeavyRa.
   ///
   /// In en, this message translates to:
-  /// **'Idgham without ghunnah'**
-  String get tjIdghamNoGhunnah;
+  /// **'Heavy ra'**
+  String get tjHeavyRa;
 
-  /// No description provided for @tjIdghamShafawi.
+  /// No description provided for @tjHeavyRaInfo.
   ///
   /// In en, this message translates to:
-  /// **'Idgham shafawi'**
-  String get tjIdghamShafawi;
-
-  /// No description provided for @tjIdghamOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Idgham mutajanisayn / mutaqaribayn'**
-  String get tjIdghamOther;
-
-  /// No description provided for @tjIqlab.
-  ///
-  /// In en, this message translates to:
-  /// **'Iqlab'**
-  String get tjIqlab;
+  /// **'Ra read with tafkhim; a ra in the usual ink is light'**
+  String get tjHeavyRaInfo;
 
   /// No description provided for @tjQalqalah.
   ///
@@ -1229,35 +1265,11 @@ abstract class AppLocalizations {
   /// **'Qalqalah'**
   String get tjQalqalah;
 
-  /// No description provided for @tjMadd2.
+  /// No description provided for @tjQalqalahInfo.
   ///
   /// In en, this message translates to:
-  /// **'Natural madd (2)'**
-  String get tjMadd2;
-
-  /// No description provided for @tjMadd246.
-  ///
-  /// In en, this message translates to:
-  /// **'Madd \'arid / leen (2, 4, 6)'**
-  String get tjMadd246;
-
-  /// No description provided for @tjMadd45.
-  ///
-  /// In en, this message translates to:
-  /// **'Madd muttasil / munfasil (4, 5)'**
-  String get tjMadd45;
-
-  /// No description provided for @tjMadd6.
-  ///
-  /// In en, this message translates to:
-  /// **'Madd lazim (6)'**
-  String get tjMadd6;
-
-  /// No description provided for @tjSilent.
-  ///
-  /// In en, this message translates to:
-  /// **'Silent letters, hamzat al-wasl, lam shamsiyyah'**
-  String get tjSilent;
+  /// **'ق ط ب ج د without a vowel, and at the end of the verse'**
+  String get tjQalqalahInfo;
 
   /// No description provided for @remindersTest.
   ///
@@ -1628,7 +1640,7 @@ abstract class AppLocalizations {
   /// No description provided for @help7Body.
   ///
   /// In en, this message translates to:
-  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.'**
+  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10. The text is in tajweed colours: the key under the page explains them, and a switch turns them off. Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.'**
   String get help7Body;
 
   /// No description provided for @help8Title.

@@ -43,42 +43,40 @@ class OtherVoice {
 /// Each Hafs verse's place in a reciter's surahs: (surah, start, end) in milliseconds.
 typedef _Times = ({List<(int, int, int)> verses, Set<int> missing, List<OtherVoice> others});
 
-/// A verse of the Hafs text split into tajweed-coloured runs: (rule, text); rule '' is plain.
-class TajweedAyah {
-  final int id;
-  final int surah;
-  final int number;
-  final List<(String, String)> runs;
-  const TajweedAyah(this.id, this.surah, this.number, this.runs);
+/// Where each tajweed colour falls in the Hafs verses (built by tools/tajweed/build.py).
+class TajweedMarks {
+  final List<String> rules;
+  final List<List<int>> _ayahs; // by verse: start, end, rule, start, end, rule...
+  const TajweedMarks(this.rules, this._ayahs);
+
+  int get length => _ayahs.length;
+
+  /// The verse's own text cut into (rule, text) runs; rule '' is the usual ink. Together they are exactly [Ayah.text].
+  List<(String, String)> runs(Ayah a) {
+    final marks = _ayahs[a.id - 1];
+    final out = <(String, String)>[];
+    var at = 0;
+    for (var i = 0; i < marks.length; i += 3) {
+      if (marks[i] > at) out.add(('', a.text.substring(at, marks[i])));
+      out.add((rules[marks[i + 2]], a.text.substring(marks[i], marks[i + 1])));
+      at = marks[i + 1];
+    }
+    if (at < a.text.length) out.add(('', a.text.substring(at)));
+    return out;
+  }
 }
 
 /// Quran text bundled with the app (King Fahd Complex data), for Hafs, Warsh and Qalun,
-/// and the Hafs text with tajweed colours (Tanzil text + github.com/cpfair/quran-tajweed, CC BY 4.0).
+/// and where the tajweed colours fall in the Hafs text (from github.com/cpfair/quran-tajweed, CC BY 4.0).
 class QuranText {
-  static Map<int, List<TajweedAyah>>? _tajweed;
+  static TajweedMarks? _tajweed;
 
-  /// Tajweed-coloured verses of a Hafs page (same page layout as the KFGQPC Hafs text).
-  static Future<List<TajweedAyah>> tajweedPage(int page) async {
-    if (_tajweed == null) {
-      await QuranText.page(Riwayah.hafs, page); // loads the Hafs page index
-      final pageOf = <int, int>{};
-      for (final e in _byPage[Riwayah.hafs]!.entries) {
-        for (final a in e.value) {
-          pageOf[a.id] = e.key;
-        }
-      }
-      final raw = jsonDecode(await rootBundle.loadString('assets/quran/hafs_tajweed.json')) as Map<String, dynamic>;
-      final rules = (raw['rules'] as List).cast<String>();
-      final out = <int, List<TajweedAyah>>{};
-      final list = raw['ayahs'] as List;
-      for (var i = 0; i < list.length; i++) {
-        final a = list[i] as List;
-        final runs = [for (final r in a[2] as List) (rules[(r as List)[0] as int], r[1] as String)];
-        (out[pageOf[i + 1] ?? 1] ??= []).add(TajweedAyah(i + 1, a[0] as int, a[1] as int, runs));
-      }
-      _tajweed = out;
-    }
-    return _tajweed![page] ?? const [];
+  /// The tajweed colours of the Hafs text.
+  static Future<TajweedMarks> tajweed() async => _tajweed ??= await _loadTajweed();
+
+  static Future<TajweedMarks> _loadTajweed() async {
+    final raw = jsonDecode(await rootBundle.loadString('assets/quran/hafs_tajweed.json')) as Map<String, dynamic>;
+    return TajweedMarks((raw['rules'] as List).cast<String>(), [for (final a in raw['ayahs'] as List) (a as List).cast<int>()]);
   }
 
   static final Map<Riwayah, Map<int, List<Ayah>>> _byPage = {};
