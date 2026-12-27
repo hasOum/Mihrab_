@@ -1,7 +1,8 @@
 name: Tajweed data
 
 # Builds assets/quran/hafs_tajweed.json from the open tajweed annotations
-# (github.com/cpfair/quran-tajweed, CC BY 4.0) and the Tanzil text they match.
+# (github.com/cpfair/quran-tajweed, CC BY 4.0), the Tanzil text they match and the app's own
+# King Fahd Complex text, on which the colours are placed.
 on:
   push:
     branches: [main]
@@ -22,7 +23,9 @@ jobs:
           curl -fsSL -o /tmp/tajweed.json https://raw.githubusercontent.com/cpfair/quran-tajweed/master/output/tajweed.hafs.uthmani-pause-sajdah.json
           head -c 300 /tmp/quran-uthmani.txt
       - name: Build
-        run: python3 tools/tajweed/build.py /tmp/quran-uthmani.txt /tmp/tajweed.json assets/quran/hafs_tajweed.json
+        run: |
+          pip install uharfbuzz
+          python3 tools/tajweed/build.py /tmp/quran-uthmani.txt /tmp/tajweed.json assets/quran/hafs.json assets/fonts/KFGQPC-Hafs.ttf assets/quran/hafs_tajweed.json
       - name: Commit
         run: |
           git config user.name "As Tarteel bot"

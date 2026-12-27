@@ -620,49 +620,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tajweedSource =>
-      'Tajweed rules: quran-tajweed by cpfair (CC BY 4.0), on the Tanzil Uthmani text. Hafs only.';
+      'Hafs only, in the way of ash-Shatibiyyah. Rules: quran-tajweed by cpfair (CC BY 4.0), placed on the King Fahd Complex text; the heavy ra is worked out by the app. The colours are a help for reading: learn the rules with a teacher.';
 
   @override
-  String get tjGhunnah => 'Ghunnah (2 counts)';
+  String get tjMadd6 => 'Madd, 6 counts';
 
   @override
-  String get tjIkhfa => 'Ikhfa\'';
+  String get tjMadd6Info => 'Madd lazim: always 6';
 
   @override
-  String get tjIkhfaShafawi => 'Ikhfa\' shafawi';
+  String get tjMadd45 => 'Madd, 4 or 5';
 
   @override
-  String get tjIdghamGhunnah => 'Idgham with ghunnah';
+  String get tjMadd45Info =>
+      'A hamza follows, in the same word (muttasil) or the next one (munfasil)';
 
   @override
-  String get tjIdghamNoGhunnah => 'Idgham without ghunnah';
+  String get tjMadd246 => 'Madd, 2, 4 or 6';
 
   @override
-  String get tjIdghamShafawi => 'Idgham shafawi';
+  String get tjMadd246Info => 'When you stop at the end of the verse';
 
   @override
-  String get tjIdghamOther => 'Idgham mutajanisayn / mutaqaribayn';
+  String get tjMadd2 => 'Madd, 2 counts';
 
   @override
-  String get tjIqlab => 'Iqlab';
+  String get tjMadd2Info => 'Natural madd written with a small letter';
+
+  @override
+  String get tjGhunnah => 'Ghunnah';
+
+  @override
+  String get tjGhunnahInfo =>
+      'The nasal sound, 2 counts: doubled noon and meem, ikhfa, iqlab, idgham with ghunnah';
+
+  @override
+  String get tjSilent => 'Not pronounced';
+
+  @override
+  String get tjSilentInfo =>
+      'Letters merged into the next one (idgham), hamzat al-wasl, lam shamsiyyah, extra letters';
+
+  @override
+  String get tjHeavyRa => 'Heavy ra';
+
+  @override
+  String get tjHeavyRaInfo =>
+      'Ra read with tafkhim; a ra in the usual ink is light';
 
   @override
   String get tjQalqalah => 'Qalqalah';
 
   @override
-  String get tjMadd2 => 'Natural madd (2)';
-
-  @override
-  String get tjMadd246 => 'Madd \'arid / leen (2, 4, 6)';
-
-  @override
-  String get tjMadd45 => 'Madd muttasil / munfasil (4, 5)';
-
-  @override
-  String get tjMadd6 => 'Madd lazim (6)';
-
-  @override
-  String get tjSilent => 'Silent letters, hamzat al-wasl, lam shamsiyyah';
+  String get tjQalqalahInfo =>
+      'ق ط ب ج د without a vowel, and at the end of the verse';
 
   @override
   String get remindersTest => 'Send a test reminder now';
@@ -914,7 +925,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help7Body =>
-      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10, and turn on tajweed colours (the palette button explains them). Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.';
+      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10. The text is in tajweed colours: the key under the page explains them, and a switch turns them off. Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.';
 
   @override
   String get help8Title => '8. Reminders';
