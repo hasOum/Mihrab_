@@ -507,7 +507,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sourceNote =>
-      'النص والخطوط: مجمع الملك فهد لطباعة المصحف الشريف (حفص وورش وقالون). الصوت: islamic.network (حفص)، mp3quran.net (ورش وقالون).';
+      'النص والخطوط: مجمع الملك فهد لطباعة المصحف الشريف (حفص وورش وقالون). الصوت: islamic.network (حفص)، mp3quran.net (رعد محمد الكردي وورش وقالون). مواضع الآيات في تلاوة رعد محمد الكردي: quran-word-align من Voltaro Studio (CC BY 4.0) وmp3quran.net، مع تعديلات.';
+
+  @override
+  String otherVoiceNote(String surah, String verses, String name) {
+    return '$surah $verses: بصوت $name.';
+  }
+
+  @override
+  String get otherReciter => 'قارئ آخر';
 
   @override
   String get remindersTitle => 'التذكيرات اليومية';

@@ -267,7 +267,22 @@
   "reciter": "Reciter",
   "repeat": "Repeat",
   "surahAudioNote": "In this riwayah, the audio plays the whole surah.",
-  "sourceNote": "Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs, Warsh and Qalun). Audio: islamic.network (Hafs), mp3quran.net (Warsh and Qalun).",
+  "sourceNote": "Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs, Warsh and Qalun). Audio: islamic.network (Hafs), mp3quran.net (Raad Al-Kurdi, Warsh and Qalun). Raad Al-Kurdi's verse times: quran-word-align by Voltaro Studio (CC BY 4.0) and mp3quran.net, adjusted.",
+  "otherVoiceNote": "{surah} {verses}: in the voice of {name}.",
+  "otherReciter": "another reciter",
+  "@otherVoiceNote": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "verses": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "remindersTitle": "Daily reminders",
   "remindersHint": "Gentle reminders for each step of your day.",
   "remindersWeb": "Reminders work in the phone app (Android and iPhone), not in the web version.",

@@ -16,6 +16,7 @@ import '../state/prefs.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/gradients.dart';
+import '../widgets/verse_audio.dart';
 
 /// Records the user's recitation of some verses of a page and plays it next to a reciter's.
 /// Hafs: the same verses. Warsh and Qalun: the reciter's whole surah, with a slider.
@@ -142,11 +143,11 @@ class _RecordScreenState extends State<RecordScreen> {
   // ---------- playing ----------
   AudioSource _source(Recording r) => AudioSource.uri(kIsWeb ? Uri.parse(r.path) : Uri.file(r.path));
 
-  List<AudioSource> _reciter(int fromId, int toId) {
+  Future<List<AudioSource>> _reciter(int fromId, int toId) async {
     final s = context.read<AppState>();
     final rc = QuranText.reciter(_r, s.reciterId(_r));
     if (_r.isNafi) return [AudioSource.uri(Uri.parse(QuranText.surahUrl(rc, _ayahs.firstWhere((a) => a.id == fromId).surah)))];
-    return [for (var id = fromId; id <= toId; id++) AudioSource.uri(Uri.parse(QuranText.verseUrl(rc, id)))];
+    return [for (var id = fromId; id <= toId; id++) await verseSource(rc, id)];
   }
 
   Future<void> _play(_Playing what, {Recording? rec}) async {
@@ -159,10 +160,12 @@ class _RecordScreenState extends State<RecordScreen> {
       if (rec != null) _current = rec;
     });
     try {
-      await _player.setAudioSources([
-        if (what != _Playing.mine) ..._reciter(from, to),
+      final sources = [
+        if (what != _Playing.mine) ...await _reciter(from, to),
         if (what != _Playing.reciter) _source(mine!),
-      ]);
+      ];
+      if (!mounted || _playing != what) return; // stopped meanwhile
+      await setSources(_player, sources);
       await _player.play();
     } on PlayerInterruptedException {
       // Another button was tapped, or the user left.
@@ -320,6 +323,7 @@ class _RecordScreenState extends State<RecordScreen> {
                                 s.setReciter(_r, v!);
                               },
                       ),
+                      if (!_r.isNafi) OtherVoiceNote(reciter: QuranText.reciter(_r, s.reciterId(_r)), page: _page),
                       Row(children: [
                         Expanded(child: _playButton(t, t.recReciter, _Playing.reciter, free)),
                         const SizedBox(width: 10),

@@ -509,7 +509,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceNote =>
-      'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs, Warsh and Qalun). Audio: islamic.network (Hafs), mp3quran.net (Warsh and Qalun).';
+      'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs, Warsh and Qalun). Audio: islamic.network (Hafs), mp3quran.net (Raad Al-Kurdi, Warsh and Qalun). Raad Al-Kurdi\'s verse times: quran-word-align by Voltaro Studio (CC BY 4.0) and mp3quran.net, adjusted.';
+
+  @override
+  String otherVoiceNote(String surah, String verses, String name) {
+    return '$surah $verses: in the voice of $name.';
+  }
+
+  @override
+  String get otherReciter => 'another reciter';
 
   @override
   String get remindersTitle => 'Daily reminders';

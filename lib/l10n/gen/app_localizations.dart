@@ -1004,8 +1004,20 @@ abstract class AppLocalizations {
   /// No description provided for @sourceNote.
   ///
   /// In en, this message translates to:
-  /// **'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs, Warsh and Qalun). Audio: islamic.network (Hafs), mp3quran.net (Warsh and Qalun).'**
+  /// **'Text and fonts: King Fahd Glorious Quran Printing Complex (Hafs, Warsh and Qalun). Audio: islamic.network (Hafs), mp3quran.net (Raad Al-Kurdi, Warsh and Qalun). Raad Al-Kurdi\'s verse times: quran-word-align by Voltaro Studio (CC BY 4.0) and mp3quran.net, adjusted.'**
   String get sourceNote;
+
+  /// No description provided for @otherVoiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah} {verses}: in the voice of {name}.'**
+  String otherVoiceNote(String surah, String verses, String name);
+
+  /// No description provided for @otherReciter.
+  ///
+  /// In en, this message translates to:
+  /// **'another reciter'**
+  String get otherReciter;
 
   /// No description provided for @remindersTitle.
   ///
