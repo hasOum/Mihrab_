@@ -162,6 +162,7 @@ void main() {
 
     testWidgets('a verse is bookmarked by holding it, a page with its button ($lang)', (tester) async {
       await tester.runAsync(() => QuranText.page(Riwayah.warsh, 1));
+      await tester.runAsync(() => QuranText.tajweed(Riwayah.warsh));
       final repo = MemoryRepo(plan: plan(ago: 0).copyWith(riwayah: Riwayah.warsh));
       final s = AppState(uid: 't', repo: repo);
       await tester.runAsync(pumpEventQueue);
@@ -180,8 +181,8 @@ void main() {
       s.toggleBookmark(Bookmark(riwayah: Riwayah.hafs, page: 300, at: today));
       await tester.tap(find.byTooltip(t.bookmarks));
       await tester.pumpAndSettle();
-      expect(find.byType(ListTile), findsNWidgets(2));
-      await tester.tap(find.descendant(of: find.byType(ListTile), matching: find.byTooltip(t.removeBookmark)).first);
+      expect(find.descendant(of: find.byType(BottomSheet), matching: find.byType(ListTile)), findsNWidgets(2));
+      await tester.tap(find.descendant(of: find.descendant(of: find.byType(BottomSheet), matching: find.byType(ListTile)), matching: find.byTooltip(t.removeBookmark)).first);
       await tester.pumpAndSettle();
       expect(s.bookmarks.length, 1);
       expect(tester.takeException(), isNull);

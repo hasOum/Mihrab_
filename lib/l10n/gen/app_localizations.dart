@@ -1259,6 +1259,48 @@ abstract class AppLocalizations {
   /// **'Ra read with tafkhim; a ra in the usual ink is light'**
   String get tjHeavyRaInfo;
 
+  /// No description provided for @tajweedSourceWarsh.
+  ///
+  /// In en, this message translates to:
+  /// **'Warsh by the way of al-Azraq. Where several ways of reading are transmitted, one of them is shown. Rules: quranic-phonemizer by Ahmed Ibrahim (MIT), placed on the King Fahd Complex text. The colours are a help for reading: learn the rules with a teacher.'**
+  String get tajweedSourceWarsh;
+
+  /// No description provided for @tjMadd6WarshInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd lazim, and every madd before a hamza, in the same word (muttasil) or the next one (munfasil)'**
+  String get tjMadd6WarshInfo;
+
+  /// No description provided for @tjMadd46.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd, 4 or 6'**
+  String get tjMadd46;
+
+  /// No description provided for @tjMadd46Info.
+  ///
+  /// In en, this message translates to:
+  /// **'Leen before a hamza, as in شَےْء'**
+  String get tjMadd46Info;
+
+  /// No description provided for @tjMadd246WarshInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Madd al-badal (after a hamza), and when you stop at the end of the verse'**
+  String get tjMadd246WarshInfo;
+
+  /// No description provided for @tjHeavyRaLam.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy ra and lam'**
+  String get tjHeavyRaLam;
+
+  /// No description provided for @tjHeavyRaLamInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ra read with tafkhim, and the lam Warsh makes heavy after ص ط ظ'**
+  String get tjHeavyRaLamInfo;
+
   /// No description provided for @tjQalqalah.
   ///
   /// In en, this message translates to:
@@ -1448,7 +1490,7 @@ abstract class AppLocalizations {
   /// No description provided for @introMushaf.
   ///
   /// In en, this message translates to:
-  /// **'Mushaf: read and listen, with tajweed colours for Hafs.'**
+  /// **'Mushaf: read and listen, with tajweed colours for Hafs and Warsh.'**
   String get introMushaf;
 
   /// No description provided for @letsStart.
@@ -1640,7 +1682,7 @@ abstract class AppLocalizations {
   /// No description provided for @help7Body.
   ///
   /// In en, this message translates to:
-  /// **'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10. The text is in tajweed colours: the key under the page explains them, and a switch turns them off. Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.'**
+  /// **'Read any page in your riwayah and listen. Hafs and Warsh are in tajweed colours: the key under the page explains them, and a switch turns them off. Hafs: tap a verse to hear it, with repeat ×1 to ×10.. Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.'**
   String get help7Body;
 
   /// No description provided for @help8Title.

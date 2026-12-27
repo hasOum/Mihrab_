@@ -43,7 +43,7 @@ class OtherVoice {
 /// Each Hafs verse's place in a reciter's surahs: (surah, start, end) in milliseconds.
 typedef _Times = ({List<(int, int, int)> verses, Set<int> missing, List<OtherVoice> others});
 
-/// Where each tajweed colour falls in the Hafs verses (built by tools/tajweed/build.py).
+/// Where each tajweed colour falls in a riwayah's verses (built by tools/tajweed/build.py and build_warsh.py).
 class TajweedMarks {
   final List<String> rules;
   final List<List<int>> _ayahs; // by verse: start, end, rule, start, end, rule...
@@ -67,15 +67,19 @@ class TajweedMarks {
 }
 
 /// Quran text bundled with the app (King Fahd Complex data), for Hafs, Warsh and Qalun,
-/// and where the tajweed colours fall in the Hafs text (from github.com/cpfair/quran-tajweed, CC BY 4.0).
+/// and where the tajweed colours fall in the Hafs text (from github.com/cpfair/quran-tajweed, CC BY 4.0)
+/// and the Warsh text (from github.com/QUD-Technologies/quranic-phonemizer, MIT).
 class QuranText {
-  static TajweedMarks? _tajweed;
+  static final Map<Riwayah, TajweedMarks> _tajweed = {};
 
-  /// The tajweed colours of the Hafs text.
-  static Future<TajweedMarks> tajweed() async => _tajweed ??= await _loadTajweed();
+  /// Qalun has no tajweed colours: no reliable source of its rules was found.
+  static bool hasTajweed(Riwayah r) => r != Riwayah.qalun;
 
-  static Future<TajweedMarks> _loadTajweed() async {
-    final raw = jsonDecode(await rootBundle.loadString('assets/quran/hafs_tajweed.json')) as Map<String, dynamic>;
+  /// The tajweed colours of a riwayah that has them.
+  static Future<TajweedMarks> tajweed(Riwayah r) async => _tajweed[r] ??= await _loadTajweed(r);
+
+  static Future<TajweedMarks> _loadTajweed(Riwayah r) async {
+    final raw = jsonDecode(await rootBundle.loadString('assets/quran/${riwayahCode(r)}_tajweed.json')) as Map<String, dynamic>;
     return TajweedMarks((raw['rules'] as List).cast<String>(), [for (final a in raw['ayahs'] as List) (a as List).cast<int>()]);
   }
 

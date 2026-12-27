@@ -669,6 +669,31 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ra read with tafkhim; a ra in the usual ink is light';
 
   @override
+  String get tajweedSourceWarsh =>
+      'Warsh by the way of al-Azraq. Where several ways of reading are transmitted, one of them is shown. Rules: quranic-phonemizer by Ahmed Ibrahim (MIT), placed on the King Fahd Complex text. The colours are a help for reading: learn the rules with a teacher.';
+
+  @override
+  String get tjMadd6WarshInfo =>
+      'Madd lazim, and every madd before a hamza, in the same word (muttasil) or the next one (munfasil)';
+
+  @override
+  String get tjMadd46 => 'Madd, 4 or 6';
+
+  @override
+  String get tjMadd46Info => 'Leen before a hamza, as in شَےْء';
+
+  @override
+  String get tjMadd246WarshInfo =>
+      'Madd al-badal (after a hamza), and when you stop at the end of the verse';
+
+  @override
+  String get tjHeavyRaLam => 'Heavy ra and lam';
+
+  @override
+  String get tjHeavyRaLamInfo =>
+      'Ra read with tafkhim, and the lam Warsh makes heavy after ص ط ظ';
+
+  @override
   String get tjQalqalah => 'Qalqalah';
 
   @override
@@ -784,7 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introMushaf =>
-      'Mushaf: read and listen, with tajweed colours for Hafs.';
+      'Mushaf: read and listen, with tajweed colours for Hafs and Warsh.';
 
   @override
   String get letsStart => 'Let\'s start';
@@ -925,7 +950,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get help7Body =>
-      'Read any page in your riwayah and listen. Hafs: tap a verse to hear it, with repeat ×1 to ×10. The text is in tajweed colours: the key under the page explains them, and a switch turns them off. Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.';
+      'Read any page in your riwayah and listen. Hafs and Warsh are in tajweed colours: the key under the page explains them, and a switch turns them off. Hafs: tap a verse to hear it, with repeat ×1 to ×10.. Warsh and Qalun: the whole surah plays. The Qalun audio is still being checked: if something sounds wrong, tap Report audio issue. Hold a verse to bookmark it, or tap the bookmark at the top for the whole page.';
 
   @override
   String get help8Title => '8. Reminders';

@@ -167,7 +167,8 @@ class MushafScreenState extends State<MushafScreen> {
     final theme = Theme.of(context);
     final reciters = QuranText.reciters(r);
     final current = QuranText.reciter(r, s.reciterId(r));
-    final bySurah = r.isNafi; // whole-surah audio, no tajweed colours
+    final bySurah = r.isNafi; // whole-surah audio
+    final tajweed = _tajweed && QuranText.hasTajweed(r);
     final surahsHere = Quran.surahsOnPage(r, _page);
     return Column(children: [
       Expanded(
@@ -181,10 +182,10 @@ class MushafScreenState extends State<MushafScreen> {
               setState(() => _page = i + 1);
             },
             itemBuilder: (_, i) => _PageView(
-              key: ValueKey('${riwayahCode(r)}-${i + 1}-${_tajweed && !bySurah}'),
+              key: ValueKey('${riwayahCode(r)}-${i + 1}-$tajweed'),
               riwayah: r,
               page: i + 1,
-              tajweed: _tajweed && !bySurah,
+              tajweed: tajweed,
               playingId: _playingId,
               onTapAyah: bySurah ? null : _playVerses,
               onBookmarks: _openBookmarks,
@@ -198,7 +199,7 @@ class MushafScreenState extends State<MushafScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 6, 10, 4),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            if (!bySurah)
+            if (QuranText.hasTajweed(r))
               Row(children: [
                 Expanded(
                   child: SwitchListTile(
@@ -210,7 +211,7 @@ class MushafScreenState extends State<MushafScreen> {
                   ),
                 ),
                 if (_tajweed)
-                  IconButton(tooltip: t.tajweedLegend, icon: const Icon(Icons.palette_outlined), onPressed: () => showTajweedLegend(context)),
+                  IconButton(tooltip: t.tajweedLegend, icon: const Icon(Icons.palette_outlined), onPressed: () => showTajweedLegend(context, r)),
               ]),
             Row(children: [
               if (bySurah && _playingId == null && surahsHere.length > 1)
@@ -364,7 +365,7 @@ class _PageViewState extends State<_PageView> {
   late final Future<(List<Ayah>, TajweedMarks?)> _future = _load();
 
   Future<(List<Ayah>, TajweedMarks?)> _load() async =>
-      (await QuranText.page(widget.riwayah, widget.page), widget.tajweed ? await QuranText.tajweed() : null);
+      (await QuranText.page(widget.riwayah, widget.page), widget.tajweed ? await QuranText.tajweed(widget.riwayah) : null);
 
   final List<TapGestureRecognizer> _taps = [];
 
@@ -444,7 +445,9 @@ class _PageViewState extends State<_PageView> {
               blocks.add(Text.rich(
                 TextSpan(children: spans),
                 textAlign: TextAlign.justify,
-                style: TextStyle(fontFamily: font, fontSize: context.watch<Prefs>().quranScale * 23, height: 2.0, color: ink),
+                style: TextStyle(fontFamily: font, fontSize: context.watch<Prefs>().quranScale * 23, height: 2.0, color: ink,
+                  // Joined pairs like yeh-noon or lam-alif can only be drawn in one colour (see tools/tajweed/build_warsh.py).
+                  fontFeatures: tajweed != null && r == Riwayah.warsh ? const [FontFeature.disable('liga')] : null),
               ));
               spans = [];
             }
@@ -472,7 +475,7 @@ class _PageViewState extends State<_PageView> {
               spans.add(TextSpan(text: ' ', recognizer: touch, style: TextStyle(backgroundColor: behind)));
             }
             flush();
-            if (tajweed != null) blocks.add(const TajweedKey());
+            if (tajweed != null) blocks.add(TajweedKey(riwayah: r));
             return ListView(padding: const EdgeInsets.fromLTRB(18, 6, 18, 18), children: blocks);
           },
         ),

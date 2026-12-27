@@ -235,7 +235,8 @@ def paint(src, notes, dst):
 class Shapes:
     """Which letters and marks the mushaf font draws as one joined shape, for example the end of ar-Rahman."""
 
-    def __init__(self, font_path):
+    def __init__(self, font_path, features=None):
+        self.features = features or {}
         with open(font_path, 'rb') as f:
             self.font = hb.Font(hb.Face(f.read()))
         self.known = {}
@@ -246,7 +247,7 @@ class Shapes:
             buf.add_codepoints([ord(c) for c in word])
             buf.guess_segment_properties()
             buf.cluster_level = hb.BufferClusterLevel.MONOTONE_CHARACTERS
-            hb.shape(self.font, buf)
+            hb.shape(self.font, buf, self.features)
             self.known[word] = sorted({g.cluster for g in buf.glyph_infos}) + [len(word)]
         return self.known[word]
 
@@ -260,11 +261,33 @@ class Shapes:
                 a, b = at + a, at + b
                 found = set(colour[a:b])
                 if len(found) > 1:
-                    keep = next((r for r in ('ghunnah', 'madd_6', 'madd_45') if r in found), None)
-                    if keep is None and not any(is_letter(c) for c in text[a:b]):
-                        keep = next(r for r in RULES if r in found)
+                    keep = next((r for r in ('ghunnah', 'madd_6', 'madd_45', 'madd_46') if r in found), None)
+                    letters = sum(is_letter(c) for c in text[a:b])
+                    if letters > 1:
+                        keep = None  # it would colour the wrong letter too
+                    elif keep is None and not letters:
+                        keep = next(r for r in colour[a:b] if r)
                     colour[a:b] = [keep] * (b - a)
             at += len(word) + 1
+
+
+def ranges(colours, rules):
+    """[start, end, ruleIndex, ...] for the coloured stretches of a verse."""
+    flat, start = [], 0
+    colours = colours + [None]
+    for i in range(1, len(colours)):
+        if colours[i] != colours[start]:
+            if colours[start]:
+                flat += [start, i, rules.index(colours[start])]
+            start = i
+    return flat
+
+
+def write(out_path, rules, verses):
+    with open(out_path, 'w', encoding='utf-8') as f:
+        json.dump({'rules': rules, 'ayahs': verses}, f, separators=(',', ':'))
+    found = [r for v in verses for r in v[2::3]]
+    print('verses', len(verses), {r: found.count(i) for i, r in enumerate(rules)})
 
 
 def main(text_path, ann_path, hafs_path, font_path, out_path):
@@ -282,7 +305,7 @@ def main(text_path, ann_path, hafs_path, font_path, out_path):
         hafs = json.load(f)
 
     shapes = Shapes(font_path)
-    out, count = [], dict.fromkeys(RULES, 0)
+    out = []
     for s, a, _, text in hafs:
         flat = []
         verse, marks = src[s, a], notes.get((s, a), [])
@@ -290,18 +313,8 @@ def main(text_path, ann_path, hafs_path, font_path, out_path):
             verse, marks = without_basmala(verse, marks, src[1, 1])
         colours = paint(verse, marks, text)
         shapes.one_colour_each(text, colours)
-        colours.append(None)
-        start = 0
-        for i in range(1, len(colours)):
-            if colours[i] != colours[start]:
-                if colours[start]:
-                    flat += [start, i, RULES.index(colours[start])]
-                    count[colours[start]] += 1
-                start = i
-        out.append(flat)
-    with open(out_path, 'w', encoding='utf-8') as f:
-        json.dump({'rules': RULES, 'ayahs': out}, f, separators=(',', ':'))
-    print('verses', len(out), count)
+        out.append(ranges(colours, RULES))
+    write(out_path, RULES, out)
 
 
 if __name__ == '__main__':
