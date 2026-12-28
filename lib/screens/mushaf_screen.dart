@@ -411,7 +411,7 @@ class _PageViewState extends State<_PageView> {
       Padding(
         padding: const EdgeInsets.fromLTRB(6, 2, 18, 0),
         child: Row(children: [
-          Expanded(child: Text(surahs, style: const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis)),
+          Expanded(child: Text(surahs, style: _nameStyle(r, 16) ?? const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis)),
           Text('الجزء ${arNum(Quran.juzOfPage(r, widget.page))} · ${arNum(widget.page)}', style: TextStyle(color: theme.hintColor)),
           IconButton(
             visualDensity: VisualDensity.compact,
@@ -484,6 +484,11 @@ class _PageViewState extends State<_PageView> {
   }
 }
 
+/// Warsh pages write the surah names with the letters of their verses: fa with its dot below,
+/// qaf with one dot above, neither dotted at the end of a word. Null for the other riwayat.
+TextStyle? _nameStyle(Riwayah r, double size) =>
+    r == Riwayah.warsh ? TextStyle(fontFamily: QuranText.fontFamily(r), fontSize: size) : null;
+
 class _SurahHeader extends StatelessWidget {
   const _SurahHeader({required this.riwayah, required this.surah});
   final Riwayah riwayah;
@@ -492,6 +497,7 @@ class _SurahHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ink = Theme.of(context).colorScheme.onSurface;
+    final size = context.watch<Prefs>().quranScale * 21;
     // Hafs counts the basmala of Al-Fatiha as its first verse; Warsh and Qalun do not.
     final basmala = surah != 9 && (surah != 1 || riwayah.isNafi);
     return Padding(
@@ -506,7 +512,7 @@ class _SurahHeader extends StatelessWidget {
             color: AppColors.gold.withValues(alpha: .08),
           ),
           child: Text('سورة ${Quran.surahName(surah, arabic: true)}',
-              textAlign: TextAlign.center, style: TextStyle(fontFamily: 'AmiriQuran', fontSize: context.watch<Prefs>().quranScale * 21, color: ink, height: 1.8)),
+              textAlign: TextAlign.center, style: (_nameStyle(riwayah, size) ?? TextStyle(fontFamily: 'AmiriQuran', fontSize: size)).copyWith(color: ink, height: 1.8)),
         ),
         if (basmala)
           Padding(
