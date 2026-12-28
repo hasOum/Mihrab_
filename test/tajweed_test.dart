@@ -161,6 +161,18 @@ void main() {
       expect(find.text('Heavy ra and lam'), findsOneWidget);
     });
 
+    // The Warsh font writes fa and qaf as the Warsh verses do; the other fonts do not.
+    testWidgets('surah names on Warsh pages use the font of the verses', (tester) async {
+      List<String?> fonts() => [
+            for (final w in tester.widgetList<Text>(find.byType(Text)))
+              if (w.data == 'سورة الفاتحة' || w.data == 'الفاتحة') w.style?.fontFamily
+          ];
+      await pump(tester, riwayah: Riwayah.warsh);
+      expect(fonts(), ['KFGQPCWarsh', 'KFGQPCWarsh']);
+      await pump(tester, riwayah: Riwayah.qalun);
+      expect(fonts(), isNot(contains('KFGQPCWarsh')));
+    });
+
     testWidgets('Qalun has no colours and no switch', (tester) async {
       await pump(tester, riwayah: Riwayah.qalun);
       expect(find.byType(TajweedKey), findsNothing);
