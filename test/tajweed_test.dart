@@ -23,7 +23,7 @@ void main() {
     late TajweedMarks marks;
     late List<Ayah> ayahs;
     setUpAll(() async {
-      marks = await QuranText.tajweed();
+      marks = await QuranText.tajweed(Riwayah.hafs);
       ayahs = await QuranText.all(Riwayah.hafs);
     });
 
@@ -32,7 +32,7 @@ void main() {
 
     test('the coloured text is exactly the King Fahd text, for every verse', () {
       expect(marks.length, ayahs.length);
-      expect(marks.rules.toSet(), kTajweedColors.keys.toSet());
+      expect(kTajweedColors.keys, containsAll(marks.rules));
       for (final a in ayahs) {
         expect(marks.runs(a).map((r) => r.$2).join(), a.text);
       }
@@ -79,6 +79,34 @@ void main() {
     });
   });
 
+  group('Warsh', () {
+    late TajweedMarks marks;
+    late List<Ayah> ayahs;
+    setUpAll(() async {
+      marks = await QuranText.tajweed(Riwayah.warsh);
+      ayahs = await QuranText.all(Riwayah.warsh);
+    });
+
+    List<(String, String)> coloured(int surah, int number) =>
+        [for (final r in marks.runs(ayahs.firstWhere((a) => a.surah == surah && a.number == number))) if (r.$1.isNotEmpty) r];
+
+    test('the coloured text is exactly the King Fahd text, for every verse', () {
+      expect(marks.length, ayahs.length);
+      expect(kTajweedColors.keys, containsAll(marks.rules));
+      for (final a in ayahs) {
+        expect(marks.runs(a).map((r) => r.$2).join(), a.text);
+      }
+    });
+
+    test('the rules of al-Azraq', () {
+      expect(coloured(2, 5), containsAll([('madd_6', 'ا\u0653'), ('madd_6', 'ۥ\u0653')])); // sawa'un, 'alayhimu
+      expect(coloured(2, 30).first, ('madd_246', 'ا')); // adam: badal
+      expect(coloured(20, 1).map((r) => r.$1), isNot(contains('madd_246'))); // al-qur'an: no badal
+      expect(coloured(2, 2), contains(('heavy_ra_lam', 'لَ'))); // as-salah
+      expect(coloured(112, 1), [('silent', 'اَ۬'), ('qalqalah', 'دٌ')]); // the lam of Allah keeps its ink
+    });
+  });
+
   group('mushaf', () {
     Future<void> pump(WidgetTester tester, {Riwayah riwayah = Riwayah.hafs, Map<String, Object> saved = const {}}) async {
       SharedPreferences.setMockInitialValues(saved);
@@ -86,7 +114,7 @@ void main() {
       final s = AppState(uid: 't', repo: MemoryRepo(plan: Plan(riwayah: riwayah, start: DateTime(2026), reviewPages: const [], newPages: const [1])));
       await tester.runAsync(() async {
         await QuranText.page(riwayah, 1);
-        await QuranText.tajweed();
+        if (QuranText.hasTajweed(riwayah)) await QuranText.tajweed(riwayah);
       });
       await tester.pumpWidget(MultiProvider(
         providers: [ChangeNotifierProvider.value(value: s), ChangeNotifierProvider(create: (_) => Prefs())],
@@ -126,9 +154,17 @@ void main() {
       expect(find.byType(TajweedKey), findsNothing);
     });
 
-    testWidgets('Warsh has no colours', (tester) async {
+    testWidgets('Warsh has its own key', (tester) async {
       await pump(tester, riwayah: Riwayah.warsh);
+      expect(find.byType(TajweedKey), findsOneWidget);
+      expect(find.text('Madd, 4 or 6'), findsOneWidget);
+      expect(find.text('Heavy ra and lam'), findsOneWidget);
+    });
+
+    testWidgets('Qalun has no colours and no switch', (tester) async {
+      await pump(tester, riwayah: Riwayah.qalun);
       expect(find.byType(TajweedKey), findsNothing);
+      expect(find.byType(Switch), findsNothing);
     });
   });
 }
